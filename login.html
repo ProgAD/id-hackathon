@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ID Hackathon 2025 - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: #020617;
+            color: #f1f5f9;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Background effects */
+        body::before {
+            content: '';
+            position: fixed;
+            top: -300px;
+            left: -300px;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            bottom: -300px;
+            right: -300px;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%);
+            border-radius: 50%;
+            z-index: -1;
+            animation: float 25s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -30px) rotate(120deg); }
+            66% { transform: translate(-20px, 20px) rotate(240deg); }
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px 20px;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: #020617;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(6, 182, 212, 0.2);
+        }
+
+        .logo-icon::before {
+            content: '';
+            position: absolute;
+            inset: 2px;
+            background: #020617;
+            border-radius: 16px;
+        }
+
+        .logo-icon span {
+            position: relative;
+            z-index: 1;
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hackathon-name {
+            font-size: 32px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        /* Main container */
+        .main-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* Login card */
+        .login-card {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 40px;
+            width: 100%;
+            max-width: 420px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            animation: slideUp 0.8s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #06b6d4, #2563eb, transparent);
+            border-radius: 24px 24px 0 0;
+        }
+
+        .card-title {
+            font-size: 28px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+            color: #f1f5f9;
+        }
+
+        .card-subtitle {
+            font-size: 16px;
+            color: #94a3b8;
+            text-align: center;
+            margin-bottom: 35px;
+            line-height: 1.5;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #cbd5e1;
+            font-size: 14px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(30, 41, 59, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            color: #f1f5f9;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #06b6d4;
+            background: rgba(30, 41, 59, 0.8);
+            box-shadow: 0 0 0 3px rgba(6, 182, 212, 0.1);
+            transform: translateY(-1px);
+        }
+
+        input::placeholder {
+            color: #64748b;
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            color: #020617;
+            border: none;
+            padding: 16px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            margin-bottom: 25px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(6, 182, 212, 0.25);
+        }
+
+        .login-btn:active {
+            transform: translateY(0);
+        }
+
+        .login-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .login-btn:hover::before {
+            left: 100%;
+        }
+
+        .links-section {
+            text-align: center;
+            margin-top: 25px;
+        }
+
+        .forgot-password {
+            display: block;
+            color: #06b6d4;
+            text-decoration: none;
+            font-size: 14px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .forgot-password:hover {
+            color: #0891b2;
+            text-decoration: underline;
+        }
+
+        .register-link {
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        .register-link a {
+            color: #06b6d4;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .register-link a:hover {
+            color: #0891b2;
+            text-decoration: underline;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: #1e293b;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            position: relative;
+            animation: modalSlideIn 0.3s ease;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal p {
+            color: #cbd5e1;
+            margin-bottom: 25px;
+            line-height: 1.6;
+        }
+
+        .modal-btn {
+            background: linear-gradient(135deg, #10b981, #059669);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .modal-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 480px) {
+            .header {
+                padding: 30px 15px 15px;
+            }
+
+            .hackathon-name {
+                font-size: 26px;
+            }
+
+            .logo-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 24px;
+            }
+
+            .login-card {
+                padding: 30px 25px;
+                border-radius: 20px;
+            }
+
+            .card-title {
+                font-size: 24px;
+            }
+
+            input {
+                padding: 14px 16px;
+            }
+        }
+
+        /* Loading animation for login button */
+        .login-btn.loading {
+            pointer-events: none;
+            opacity: 0.7;
+        }
+
+        .login-btn.loading::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 20px;
+            height: 20px;
+            border: 2px solid transparent;
+            border-top: 2px solid #020617;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+
+        /* Sponsors/Partners Scrolling Section */
+        .sponsors-section {
+            padding: 40px 20px;
+            background: rgba(15, 23, 42, 0.3);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .sponsors-container {
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+            /* mask: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+            -webkit-mask: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%); */
+        }
+
+        .sponsors-track {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            animation: scroll 15s linear infinite;
+            width: fit-content;
+            /* Ensure it starts from the right edge */
+            transform: translateX(100%);
+        }
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(100%);
+            }
+            100% {
+                transform: translateX(-100%);
+            }
+        }
+
+        .sponsor-logo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(30, 41, 59, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .sponsor-logo:hover {
+            transform: scale(1.1);
+            border-color: rgba(6, 182, 212, 0.5);
+            box-shadow: 0 8px 25px rgba(6, 182, 212, 0.2);
+        }
+
+        .sponsor-logo::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, #06b6d4, #2563eb, #7c3aed, #06b6d4);
+            border-radius: 50%;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+            animation: rotate 3s linear infinite;
+        }
+
+        .sponsor-logo:hover::before {
+            opacity: 0.8;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .sponsor-logo img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            border-radius: 50%;
+            filter: grayscale(100%) brightness(0.8);
+            transition: all 0.3s ease;
+        }
+
+        .sponsor-logo:hover img {
+            filter: grayscale(0%) brightness(1);
+            transform: scale(1.1);
+        }
+
+        /* Pause animation on hover */
+        .sponsors-section:hover .sponsors-track {
+            animation-play-state: paused;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+            .sponsors-section {
+                padding: 30px 15px;
+            }
+            
+            .sponsor-logo {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .sponsor-logo img {
+                width: 35px;
+                height: 35px;
+            }
+            
+            .sponsors-track {
+                gap: 25px;
+                animation-duration: 12s;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .sponsor-logo {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .sponsor-logo img {
+                width: 30px;
+                height: 30px;
+            }
+            
+            .sponsors-track {
+                gap: 20px;
+                animation-duration: 10s;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header">
+        <div class="logo">
+            <div class="logo-icon">
+                <span>I</span>
+            </div>
+        </div>
+        <h1 class="hackathon-name">ID HACKATHON 2025</h1>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <div class="login-card">
+            <h2 class="card-title">Welcome Back</h2>
+            <p class="card-subtitle">Sign in to access your hackathon dashboard</p>
+
+            <form id="loginForm" method="POST" action="actions/auth/login.php">
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email address" autocomplete="email">
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" required placeholder="Enter your password" autocomplete="current-password">
+                </div>
+
+                <button type="submit" class="login-btn">
+                    Login to Dashboard
+                </button>
+            </form>
+
+            <div class="links-section">
+                <a href="#" class="forgot-password" onclick="handleForgotPassword()">Forgot Password?</a>
+                <p class="register-link">
+                    Not registered yet? <a href="participant-registration.php">Register now</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sponsors/Partners Scrolling Section -->
+    <div class="sponsors-section">
+        <div class="sponsors-container">
+            <div class="sponsors-track">
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/iit.jpg" alt="Partner 1">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/apollo.jpg" alt="Partner 2">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/rit.png" alt="Partner 3">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/mma.jpg" alt="Partner 4">
+                </div>
+                <!-- Duplicate for seamless loop -->
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/iit.jpg" alt="Partner 1">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/apollo.jpg" alt="Partner 2">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/rit.png" alt="Partner 3">
+                </div>
+                <div class="sponsor-logo">
+                    <img src="assets/sponsher-logos/mma.jpg" alt="Partner 4">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="resetModal" class="modal">
+        <div class="modal-content">
+            <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                    <path d="M9 12l2 2 4-4"></path>
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+                Email Sent Successfully
+            </h3>
+            <p>Your password has been sent to your team leader's email. Please check your inbox for your password.</p>
+            <button class="modal-btn" onclick="closeModal()">Got it!</button>
+        </div>
+    </div>
+
+    <!-- Login Success Modal -->
+    <div id="loginSuccessModal" class="modal">
+        <div class="modal-content">
+            <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2">
+                    <path d="M9 12l2 2 4-4"></path>
+                    <circle cx="12" cy="12" r="10"></circle>
+                </svg>
+                Login Successful
+            </h3>
+            <p>Welcome! You have successfully logged in to your hackathon dashboard.</p>
+            <button class="modal-btn" onclick="closeModal()">Continue</button>
+        </div>
+    </div>
+
+    <script>
+        // Handle forgot password functionality
+        function handleForgotPassword() {
+            const emailInput = document.getElementById('email');
+            const emailValue = emailInput.value.trim();
+
+            if (!emailValue) {
+                alert('Please enter your email before requesting password reset.');
+                emailInput.focus();
+                return;
+            }
+
+            // Validate email format
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(emailValue)) {
+                alert('Please enter a valid email address.');
+                emailInput.focus();
+                return;
+            }
+            console.log(emailValue);
+            // Send password reset email
+            fetch("actions/auth/forgot_password.php", {
+
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/x-www-form-urlencoded"
+                },
+                body: "email=" + encodeURIComponent(emailValue)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === "success") {
+                    // Success → reload the page
+                    location.reload();
+                } else {
+                    alert("Failed to send password reset email: " + (data.message || "Unknown error"));
+                }
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                alert("Something went wrong. Please try again.");
+            });
+
+            // Show success modal
+            document.getElementById('resetModal').style.display = 'flex';
+        }
+
+        // Handle form submission
+        // document.getElementById('loginForm').addEventListener('submit', function(e) {
+        //     e.preventDefault();
+            
+        //     const email = document.getElementById('email').value.trim();
+        //     const password = document.getElementById('password').value;
+        //     const loginBtn = document.querySelector('.login-btn');
+
+        //     // Basic validation
+        //     if (!email || !password) {
+        //         alert('Please fill in both email and password fields.');
+        //         return;
+        //     }
+
+        //     // Validate email format
+        //     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        //     if (!emailRegex.test(email)) {
+        //         alert('Please enter a valid email address.');
+        //         document.getElementById('email').focus();
+        //         return;
+        //     }
+
+        //     // Add loading state
+        //     loginBtn.classList.add('loading');
+        //     loginBtn.textContent = '';
+
+        //     // Simulate login process
+        //     setTimeout(() => {
+        //         loginBtn.classList.remove('loading');
+        //         loginBtn.textContent = 'Login to Dashboard';
+                
+        //         // Show success modal
+        //         document.getElementById('loginSuccessModal').style.display = 'flex';
+        //     }, 2000);
+        // });
+
+        // Close modal function
+        function closeModal() {
+            document.getElementById('resetModal').style.display = 'none';
+            document.getElementById('loginSuccessModal').style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const resetModal = document.getElementById('resetModal');
+            const loginModal = document.getElementById('loginSuccessModal');
+            
+            if (event.target === resetModal || event.target === loginModal) {
+                closeModal();
+            }
+        }
+
+        // Add entrance animations for form elements
+        window.addEventListener('load', function() {
+            const formGroups = document.querySelectorAll('.form-group');
+            const button = document.querySelector('.login-btn');
+            const links = document.querySelector('.links-section');
+            
+            formGroups.forEach((group, index) => {
+                setTimeout(() => {
+                    group.style.opacity = '0';
+                    group.style.transform = 'translateY(20px)';
+                    group.style.transition = 'all 0.5s ease';
+                    
+                    setTimeout(() => {
+                        group.style.opacity = '1';
+                        group.style.transform = 'translateY(0)';
+                    }, 100);
+                }, index * 150 + 300);
+            });
+
+            setTimeout(() => {
+                button.style.opacity = '0';
+                button.style.transform = 'translateY(20px)';
+                button.style.transition = 'all 0.5s ease';
+                
+                setTimeout(() => {
+                    button.style.opacity = '1';
+                    button.style.transform = 'translateY(0)';
+                }, 100);
+            }, 600);
+
+            setTimeout(() => {
+                links.style.opacity = '0';
+                links.style.transform = 'translateY(20px)';
+                links.style.transition = 'all 0.5s ease';
+                
+                setTimeout(() => {
+                    links.style.opacity = '1';
+                    links.style.transform = 'translateY(0)';
+                }, 100);
+            }, 750);
+        });
+
+        // Add focus effects
+        document.querySelectorAll('input').forEach(input => {
+            input.addEventListener('focus', function() {
+                this.parentElement.style.transform = 'translateY(-2px)';
+            });
+            
+            input.addEventListener('blur', function() {
+                this.parentElement.style.transform = 'translateY(0)';
+            });
+        });
+    </script>
+</body>
+</html>

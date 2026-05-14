@@ -1,0 +1,109 @@
+CREATE DATABASE id_hackathon;
+USE id_hackathon;
+
+ALTER TABLE teams 
+ADD COLUMN problemId INT NOT NULL DEFAULT 0 AFTER current_round;
+
+
+CREATE TABLE teams (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    team_size TINYINT NOT NULL DEFAULT 3 CHECK (team_size BETWEEN 3 AND 5),
+    password VARCHAR(255) NOT NULL,
+    current_round INT NOT NULL DEFAULT 1,
+    problemId INT NOT NULL DEFAULT 0,
+    status ENUM('active', 'disqualified') DEFAULT 'active',
+    join_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+
+
+CREATE TABLE participants (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    team_id INT NOT NULL,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20) NOT NULL,
+    college VARCHAR(255) NOT NULL,
+    year TINYINT NOT NULL CHECK (year BETWEEN 1 AND 4),
+    department VARCHAR(255) NOT NULL,
+    role ENUM('member', 'leader') NOT NULL DEFAULT 'member',
+    CONSTRAINT fk_team FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+);
+
+CREATE TABLE admin (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(255) NOT NULL,
+    email VARCHAR(255) NOT NULL,
+    phone VARCHAR(20),
+    password VARCHAR(255) NOT NULL,
+    role ENUM('super', 'judge') NOT NULL DEFAULT 'super',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE announcement (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    image VARCHAR(255),
+    attachment VARCHAR(255),
+    priority ENUM('normal', 'urgent') NOT NULL DEFAULT 'normal',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE faqs (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    question TEXT NOT NULL,
+    answer TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE rounds (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    round_no TINYINT NOT NULL CHECK (round_no BETWEEN 1 AND 9),
+    title VARCHAR(255) NOT NULL,
+    description TEXT NOT NULL,
+    start_date DATE NOT NULL,
+    end_date DATE NOT NULL,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT chk_end_after_start CHECK (end_date > start_date)
+);
+
+CREATE TABLE submission (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    round_no TINYINT NOT NULL CHECK (round_no BETWEEN 1 AND 9),
+    team_id INT NOT NULL,
+    title VARCHAR(255),
+    description TEXT NOT NULL,
+    attachment VARCHAR(255),
+    url VARCHAR(255),
+    status ENUM('pending', 'approved', 'disqualified') NOT NULL DEFAULT 'pending',
+    delete_flag TINYINT NOT NULL DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    CONSTRAINT fk_team_submission FOREIGN KEY (team_id) REFERENCES teams(id) ON DELETE CASCADE
+);
+
+CREATE TABLE messages (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    sender_name VARCHAR(255) NOT NULL,
+    email VARCHAR(255),
+    phone VARCHAR(20),
+    message TEXT NOT NULL,
+    status ENUM('replied', 'not_replied') NOT NULL DEFAULT 'not_replied',
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE problems (
+    id INT PRIMARY KEY,
+    title VARCHAR(255) NOT NULL,
+    statement TEXT NOT NULL,
+    need TEXT NOT NULL,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);

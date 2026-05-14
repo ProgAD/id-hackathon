@@ -1,0 +1,4 @@
+# Block all direct access to files in this folder
+<Files *>
+    Require all denied
+</Files>
